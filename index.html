@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compostos Binaris del Dia a Dia | IES Algarb</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- KaTeX per renderitzar fórmules químiques amb precisió -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #e8f0f8;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --border: #cbd5e1;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --accent: #0284c7;
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.2);
+      --error: #f87171;
+      --error-bg: rgba(220, 38, 38, 0.2);
+      --border: #475569;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.25s, color 0.25s;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Capçalera */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    [data-theme="dark"] .brand-badge {
+      color: #0f172a;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .theme-btn {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.03);
+    }
+
+    /* Contenidor principal */
+    main {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      flex: 1;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .intro p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0.4rem auto 0;
+    }
+
+    /* Pestanyes de navegació */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .tab-btn {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      color: #0f172a;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filtres i comptador Guia */
+    .filters-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.15s;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .count-info {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Graella de targetes (Guia) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .compound-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .compound-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .category-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background-color: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .formula-box {
+      font-size: 1.9rem;
+      text-align: center;
+      margin: 0.5rem 0 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .compound-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .compound-info {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      background-color: var(--surface-alt);
+      padding: 0.7rem;
+      border-radius: 10px;
+    }
+
+    /* Secció Test Ràpid */
+    .quiz-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      max-width: 640px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .quiz-progress {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .quiz-prompt {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-question {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      min-height: 3.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 2px solid transparent;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background-color: var(--surface-alt);
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .action-btn {
+      margin-top: 1.25rem;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .action-btn {
+      color: #0f172a;
+    }
+
+    /* Secció Parelles */
+    .match-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 760px;
+      margin: 0 auto 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.85rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .match-tile {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 0.6rem;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: all 0.15s;
+    }
+
+    .match-tile.selected {
+      border-color: var(--primary);
+      background-color: var(--surface-alt);
+      transform: scale(1.03);
+    }
+
+    .match-tile.matched {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+      color: var(--success);
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .match-tile.mismatch {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-badge">IES Algarb</span>
+      <h1>Compostos Binaris del Dia a Dia</h1>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Canviar mode visual">
+      <span id="themeIcon">🌙</span> <span id="themeLabel">Mode fosc</span>
+    </button>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>Aprèn i practica les fórmules i els noms més habituals de <strong>30 compostos químics binaris</strong> que trobam a casa, a la natura, a la salut i a les notícies.</p>
+    </div>
+
+    <!-- Navegació principal -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-target="guia">📘 Guia d'estudi</button>
+      <button class="tab-btn" data-target="parelles">🧩 Joc de parelles</button>
+      <button class="tab-btn" data-target="test">🎯 Test ràpid</button>
+    </nav>
+
+    <!-- 1. SECCIÓ GUIA -->
+    <section id="guia" class="section active">
+      <div class="filters-bar">
+        <div class="filters" id="categoryFilters"></div>
+        <div class="count-info" id="countInfo"></div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- 2. SECCIÓ PARELLES -->
+    <section id="parelles" class="section">
+      <div class="match-controls">
+        <div id="matchStatus"><strong>Encerts:</strong> 0 / 6</div>
+        <button class="action-btn" style="margin-top:0;" id="newMatchBtn">Nova partida</button>
+      </div>
+      <div class="match-board" id="matchBoard"></div>
+    </section>
+
+    <!-- 3. SECCIÓ TEST RÀPID -->
+    <section id="test" class="section">
+      <div class="quiz-card">
+        <div class="quiz-progress" id="quizProgress">Pregunta 1 de 10</div>
+        <div class="quiz-prompt" id="quizPrompt">Com es diu aquest compost?</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="feedback-box" id="feedbackBox"></div>
+        <button class="action-btn" id="nextQuizBtn" style="display:none;">Següent pregunta →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Departament de Física i Química · <strong>IES Algarb</strong>
+  </footer>
+
+  <script>
+    /* =========================================================
+       FUNCIONS D'INVOLUCRACIÓ DE KaTeX (mInline i mBlock)
+       Garanteixen que totes les fórmules es renderitzin sense $
+       ========================================================= */
+    function mInline(latex) {
+      if (window.katex) {
+        return katex.renderToString(latex, { throwOnError: false, displayMode: false });
+      }
+      return latex;
+    }
+
+    function mBlock(latex) {
+      if (window.katex) {
+        return katex.renderToString(latex, { throwOnError: false, displayMode: true });
+      }
+      return latex;
+    }
+
+    /* =========================================================
+       BASE DE DADES DE 30 COMPOSTOS BINARIS RELLEVANTS
+       Només el nom més habitual i una nota de context.
+       ========================================================= */
+    const COMPOUNDS = [
+      // NATURA I AIRE (7)
+      {
+        id: 'h2o',
+        latex: '\\mathrm{H_2O}',
+        name: 'Aigua',
+        category: 'Natura i Aire',
+        info: 'Imprescindible per a la vida. Cobreix més del 70% de la superfície de la Terra.'
+      },
+      {
+        id: 'co2',
+        latex: '\\mathrm{CO_2}',
+        name: 'Diòxid de carboni',
+        category: 'Natura i Aire',
+        info: 'El gas que expulsem en respirar, el que fa bombolles als refrescs i el protagonista del canvi climàtic.'
+      },
+      {
+        id: 'co',
+        latex: '\\mathrm{CO}',
+        name: 'Monòxid de carboni',
+        category: 'Natura i Aire',
+        info: 'Gas molt tòxic i invisible que es produeix quan una estufa o caldera crema malament.'
+      },
+      {
+        id: 'ch4',
+        latex: '\\mathrm{CH_4}',
+        name: 'Metà',
+        category: 'Natura i Aire',
+        info: 'El principal component del gas natural que utilitzam a la calefacció i a les cuines.'
+      },
+      {
+        id: 'sio2',
+        latex: '\\mathrm{SiO_2}',
+        name: 'Diòxid de silici',
+        category: 'Natura i Aire',
+        info: 'És la sílice: el principal component de l’arena de la platja, del quars i del vidre.'
+      },
+      {
+        id: 'n2o',
+        latex: '\\mathrm{N_2O}',
+        name: 'Òxid nitrós',
+        category: 'Natura i Aire',
+        info: 'Conegut com a gas del riure; s’ha usat històricament com a anestèsic suau al dentista.'
+      },
+      {
+        id: 'al2o3',
+        latex: '\\mathrm{Al_2O_3}',
+        name: 'Òxid d’alumini',
+        category: 'Natura i Aire',
+        info: 'Forma la capa protectora de l’alumini i dóna origen a pedres precioses com el rubí i el safir.'
+      },
+
+      // LLAR I CUINA (8)
+      {
+        id: 'nacl',
+        latex: '\\mathrm{NaCl}',
+        name: 'Clorur de sodi',
+        category: 'Llar i Cuina',
+        info: 'És la sal comuna que fem servir per cuinar i que trobam dissolta a l’aigua del mar.'
+      },
+      {
+        id: 'h2o2',
+        latex: '\\mathrm{H_2O_2}',
+        name: 'Aigua oxigenada',
+        category: 'Llar i Cuina',
+        info: 'Desinfectant habitual a la farmaciola de casa per netejar ferides lleus.'
+      },
+      {
+        id: 'nh3',
+        latex: '\\mathrm{NH_3}',
+        name: 'Amoníac',
+        category: 'Llar i Cuina',
+        info: 'Producte d’olor molt forta usat en productes de neteja i també per fabricar adobs.'
+      },
+      {
+        id: 'hcl',
+        latex: '\\mathrm{HCl}',
+        name: 'Àcid clorhídric',
+        category: 'Llar i Cuina',
+        info: 'Conegut a les botigues com a aiguafort o salfumant. També és l’àcid que tenim a l’estómac.'
+      },
+      {
+        id: 'naf',
+        latex: '\\mathrm{NaF}',
+        name: 'Fluorur de sodi',
+        category: 'Llar i Cuina',
+        info: 'S’afegeix a la pasta de dents i als col·lutoris per enfortir l’esmalt i prevenir càries.'
+      },
+      {
+        id: 'hf',
+        latex: '\\mathrm{HF}',
+        name: 'Àcid fluorhídric',
+        category: 'Llar i Cuina',
+        info: 'Àcid molt perillós i famós perquè és capaç de dissoldre i gravar dibuixos sobre el vidre.'
+      },
+      {
+        id: 'kcl',
+        latex: '\\mathrm{KCl}',
+        name: 'Clorur de potassi',
+        category: 'Llar i Cuina',
+        info: 'S’utilitza com a substitut de la sal comuna per a persones amb hipertensió arterial.'
+      },
+      {
+        id: 'ag2s',
+        latex: '\\mathrm{Ag_2S}',
+        name: 'Sulfur de plata',
+        category: 'Llar i Cuina',
+        info: 'És la capa fosca o negra que apareix amb el temps a les joies i coberts de plata.'
+      },
+
+      // MEDI AMBIENT (7)
+      {
+        id: 'so2',
+        latex: '\\mathrm{SO_2}',
+        name: 'Diòxid de sofre',
+        category: 'Medi Ambient',
+        info: 'Gas contaminant que surt de fàbriques i volcans; és un dels causants de la pluja àcida.'
+      },
+      {
+        id: 'no2',
+        latex: '\\mathrm{NO_2}',
+        name: 'Diòxid de nitrogen',
+        category: 'Medi Ambient',
+        info: 'Gas marró irritant que surt dels tubs d’escapament dels cotxes a les grans ciutats.'
+      },
+      {
+        id: 'no',
+        latex: '\\mathrm{NO}',
+        name: 'Òxid nítric',
+        category: 'Medi Ambient',
+        info: 'Gas que es forma als motors dels cotxes i durant les tempestes elèctriques.'
+      },
+      {
+        id: 'so3',
+        latex: '\\mathrm{SO_3}',
+        name: 'Triòxid de sofre',
+        category: 'Medi Ambient',
+        info: 'Quan es mescla amb la humitat de l’aire, forma l’àcid sulfúric de la pluja àcida.'
+      },
+      {
+        id: 'fe2o3',
+        latex: '\\mathrm{Fe_2O_3}',
+        name: 'Òxid de ferro',
+        category: 'Medi Ambient',
+        info: 'És el rovell rogenc que es forma quan el ferro es queda a la intempèrie amb aigua i aire.'
+      },
+      {
+        id: 'h2s',
+        latex: '\\mathrm{H_2S}',
+        name: 'Àcid sulfhídric',
+        category: 'Medi Ambient',
+        info: 'Gas tòxic famós per la seva olor inconfusible a ous podrits.'
+      },
+      {
+        id: 'cuo',
+        latex: '\\mathrm{CuO}',
+        name: 'Òxid de coure',
+        category: 'Medi Ambient',
+        info: 'Compost fosc que es forma quan el coure s’escalfa molt a l’aire.'
+      },
+
+      // INDÚSTRIA I SALUT (8)
+      {
+        id: 'cao',
+        latex: '\\mathrm{CaO}',
+        name: 'Òxid de calci',
+        category: 'Indústria i Salut',
+        info: 'Coneguda tradicionalment com a calç viva; s’empra molt en construcció.'
+      },
+      {
+        id: 'mgo',
+        latex: '\\mathrm{MgO}',
+        name: 'Òxid de magnesi',
+        category: 'Indústria i Salut',
+        info: 'Present en medicaments antiàcids per a l’estómac i en suplements minerals.'
+      },
+      {
+        id: 'zno',
+        latex: '\\mathrm{ZnO}',
+        name: 'Òxid de zinc',
+        category: 'Indústria i Salut',
+        info: 'La pasta blanca que porten moltes cremes solars i pomades per a la pell.'
+      },
+      {
+        id: 'tio2',
+        latex: '\\mathrm{TiO_2}',
+        name: 'Diòxid de titani',
+        category: 'Indústria i Salut',
+        info: 'Pigment blanc molt brillant present a les pintures, els plàstics i els protectors solars.'
+      },
+      {
+        id: 'cacl2',
+        latex: '\\mathrm{CaCl_2}',
+        name: 'Clorur de calci',
+        category: 'Indústria i Salut',
+        info: 'La sal que es tira a les carreteres a l’hivern per desfer el gel i la neu.'
+      },
+      {
+        id: 'ki',
+        latex: '\\mathrm{KI}',
+        name: 'Iodur de potassi',
+        category: 'Indústria i Salut',
+        info: 'Pastilles que es donen en emergències nuclears per protegir la glàndula tiroide.'
+      },
+      {
+        id: 'agbr',
+        latex: '\\mathrm{AgBr}',
+        name: 'Bromur de plata',
+        category: 'Indústria i Salut',
+        info: 'Material sensible a la llum que s’ha utilitzat sempre als carrets de fotografia clàssica.'
+      },
+      {
+        id: 'feS2',
+        latex: '\\mathrm{FeS_2}',
+        name: 'Sulfur de ferro',
+        category: 'Indústria i Salut',
+        info: 'És el mineral pirita, molt famós perquè brilla i s’assembla a l’or ("or dels ximples").'
+      }
+    ];
+
+    /* =========================================================
+       COMMUTADOR DE MODE LLUMINÓS / FOSC
+       ========================================================= */
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeIcon.textContent = isDark ? '🌙' : '☀️';
+      themeLabel.textContent = isDark ? 'Mode fosc' : 'Mode clar';
+    });
+
+    /* =========================================================
+       NAVEGACIÓ PER PESTANYES
+       ========================================================= */
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    /* =========================================================
+       1. GUIA D'ESTUDI
+       ========================================================= */
+    const categories = ['Tots', ...new Set(COMPOUNDS.map(c => c.category))];
+    const filtersDiv = document.getElementById('categoryFilters');
+    const countInfo = document.getElementById('countInfo');
+    const cardsGrid = document.getElementById('cardsGrid');
+    let currentFilter = 'Tots';
+
+    function renderFilters() {
+      filtersDiv.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (cat === currentFilter ? ' active' : '');
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          currentFilter = cat;
+          renderFilters();
+          renderCards();
+        });
+        filtersDiv.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      cardsGrid.innerHTML = '';
+      const filtered = currentFilter === 'Tots'
+        ? COMPOUNDS
+        : COMPOUNDS.filter(c => c.category === currentFilter);
+
+      countInfo.textContent = `Mostrant ${filtered.length} compostos`;
+
+      filtered.forEach(c => {
+        const card = document.createElement('article');
+        card.className = 'compound-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="category-tag">${c.category}</span>
+            </div>
+            <div class="formula-box">${mBlock(c.latex)}</div>
+            <div class="compound-name">${c.name}</div>
+          </div>
+          <div class="compound-info">${c.info}</div>
+        `;
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    /* =========================================================
+       2. JOC DE PARELLES (ASSOCIACIÓ VISUAL)
+       ========================================================= */
+    const matchBoard = document.getElementById('matchBoard');
+    const matchStatus = document.getElementById('matchStatus');
+    const newMatchBtn = document.getElementById('newMatchBtn');
+
+    let selectedTiles = [];
+    let matchedCount = 0;
+    const totalPairs = 6;
+    let lockBoard = false;
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function startMatchGame() {
+      matchBoard.innerHTML = '';
+      selectedTiles = [];
+      matchedCount = 0;
+      lockBoard = false;
+      matchStatus.innerHTML = `<strong>Encerts:</strong> 0 / ${totalPairs}`;
+
+      const picked = shuffle(COMPOUNDS).slice(0, totalPairs);
+      const tilesData = [];
+
+      picked.forEach(c => {
+        tilesData.push({ id: c.id, type: 'formula', html: mInline(c.latex) });
+        tilesData.push({ id: c.id, type: 'name', html: c.name });
+      });
+
+      shuffle(tilesData).forEach(item => {
+        const tile = document.createElement('button');
+        tile.className = 'match-tile';
+        tile.dataset.id = item.id;
+        tile.dataset.type = item.type;
+        tile.innerHTML = item.html;
+
+        tile.addEventListener('click', () => handleTileClick(tile));
+        matchBoard.appendChild(tile);
+      });
+    }
+
+    function handleTileClick(tile) {
+      if (lockBoard || tile.classList.contains('matched') || tile.classList.contains('selected')) return;
+
+      tile.classList.add('selected');
+      selectedTiles.push(tile);
+
+      if (selectedTiles.length === 2) {
+        lockBoard = true;
+        const [t1, t2] = selectedTiles;
+        const isMatch = t1.dataset.id === t2.dataset.id && t1.dataset.type !== t2.dataset.type;
+
+        if (isMatch) {
+          t1.classList.remove('selected');
+          t2.classList.remove('selected');
+          t1.classList.add('matched');
+          t2.classList.add('matched');
+          matchedCount++;
+          matchStatus.innerHTML = matchedCount === totalPairs
+            ? `🎉 <strong>Molt bé!</strong> Has completat totes les parelles!`
+            : `<strong>Encerts:</strong> ${matchedCount} / ${totalPairs}`;
+          selectedTiles = [];
+          lockBoard = false;
+        } else {
+          t1.classList.add('mismatch');
+          t2.classList.add('mismatch');
+          setTimeout(() => {
+            t1.classList.remove('selected', 'mismatch');
+            t2.classList.remove('selected', 'mismatch');
+            selectedTiles = [];
+            lockBoard = false;
+          }, 700);
+        }
+      }
+    }
+
+    newMatchBtn.addEventListener('click', startMatchGame);
+
+    /* =========================================================
+       3. TEST RÀPID (OPCIÓ MÚLTIPLE)
+       ========================================================= */
+    const quizProgress = document.getElementById('quizProgress');
+    const quizPrompt = document.getElementById('quizPrompt');
+    const quizQuestion = document.getElementById('quizQuestion');
+    const optionsGrid = document.getElementById('optionsGrid');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const nextQuizBtn = document.getElementById('nextQuizBtn');
+
+    let quizPool = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    const totalQuizQuestions = 10;
+
+    function startQuiz() {
+      quizPool = shuffle(COMPOUNDS).slice(0, totalQuizQuestions);
+      quizIndex = 0;
+      quizScore = 0;
+      nextQuizBtn.textContent = 'Següent pregunta →';
+      showQuizQuestion();
+    }
+
+    function showQuizQuestion() {
+      if (quizIndex >= totalQuizQuestions) {
+        quizProgress.textContent = 'Resultat final';
+        quizPrompt.textContent = 'Has acabat la ronda de pràctica!';
+        quizQuestion.innerHTML = `${quizScore} / ${totalQuizQuestions}`;
+        optionsGrid.innerHTML = '';
+        feedbackBox.classList.add('show');
+        feedbackBox.innerHTML = quizScore >= 7
+          ? '👏 <strong>Excel·lent feina!</strong> Ja domines molt bé els compostos més importants.'
+          : '💪 <strong>Bon intent!</strong> Pots repassar la Guia d’estudi i tornar-ho a provar.';
+        nextQuizBtn.textContent = 'Tornar a començar ↻';
+        nextQuizBtn.style.display = 'inline-block';
+        return;
+      }
+
+      const current = quizPool[quizIndex];
+      const askFormulaToName = Math.random() > 0.5;
+
+      quizProgress.textContent = `Pregunta ${quizIndex + 1} de ${totalQuizQuestions}`;
+      quizPrompt.textContent = askFormulaToName
+        ? 'Quin és el nom més habitual d’aquesta fórmula?'
+        : 'Quina fórmula correspon a aquest nom?';
+
+      quizQuestion.innerHTML = askFormulaToName ? mInline(current.latex) : current.name;
+
+      // Generar 3 distractors aleatoris
+      const distractors = shuffle(COMPOUNDS.filter(c => c.id !== current.id)).slice(0, 3);
+      const options = shuffle([current, ...distractors]);
+
+      optionsGrid.innerHTML = '';
+      feedbackBox.classList.remove('show');
+      nextQuizBtn.style.display = 'none';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = askFormulaToName ? opt.name : mInline(opt.latex);
+
+        btn.addEventListener('click', () => {
+          const allBtns = optionsGrid.querySelectorAll('.option-btn');
+          allBtns.forEach(b => b.disabled = true);
+
+          if (opt.id === current.id) {
+            btn.classList.add('correct');
+            quizScore++;
+            feedbackBox.innerHTML = `✅ <strong>Correcte!</strong> ${current.info}`;
+          } else {
+            btn.classList.add('wrong');
+            allBtns.forEach((b, i) => {
+              if (options[i].id === current.id) b.classList.add('correct');
+            });
+            feedbackBox.innerHTML = `ℹ️ Era <strong>${current.name}</strong> (${mInline(current.latex)}). ${current.info}`;
+          }
+
+          feedbackBox.classList.add('show');
+          nextQuizBtn.style.display = 'inline-block';
+        });
+
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    nextQuizBtn.addEventListener('click', () => {
+      if (quizIndex >= totalQuizQuestions) {
+        startQuiz();
+      } else {
+        quizIndex++;
+        showQuizQuestion();
+      }
+    });
+
+    /* Inicialització quan KaTeX s'hagi carregat */
+    window.addEventListener('DOMContentLoaded', () => {
+      const waitForKatex = setInterval(() => {
+        if (window.katex) {
+          clearInterval(waitForKatex);
+          renderFilters();
+          renderCards();
+          startMatchGame();
+          startQuiz();
+        }
+      }, 40);
+    });
+  </script>
+</body>
+</html>
